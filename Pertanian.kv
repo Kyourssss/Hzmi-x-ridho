@@ -1,0 +1,535 @@
+#:kivy 2.0.0
+#:import dp kivy.metrics.dp
+
+ScreenManager:
+    LoginScreen:
+    DashboardScreen:
+    ProfilScreen:
+    LahanScreen:
+    KegiatanScreen:
+    KonsultasiScreen:
+
+
+<LoginScreen>:
+    name: "login"
+
+    FloatLayout:
+
+        canvas.before:
+            Color:
+                rgba: 0.80, 0.93, 0.80, 1
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+            # dekorasi lingkaran
+            Color:
+                rgba: 0.4,0.7,0.4,0.2
+
+            Ellipse:
+                size: 300,300
+                pos: -80, self.height-220
+
+            Ellipse:
+                size: 250,250
+                pos: self.width-180, -50
+
+        Label:
+            text: "🌿 SMART FARM APP 🌿"
+            font_size: 32
+            bold: True
+            color: 0.1,0.4,0.1,1
+            pos_hint: {"center_x": .5, "center_y": .82}
+
+        Label:
+            text: "Sistem Manajemen Pertanian"
+            font_size: 16
+            color: 0.2,0.5,0.2,1
+            pos_hint: {"center_x": .5, "center_y": .76}
+
+        TextInput:
+            id: username
+            hint_text: "Username"
+            multiline: False
+            size_hint: .75,.08
+            pos_hint: {"center_x": .5, "center_y": .60}
+            padding: [15,15]
+
+        TextInput:
+            id: password
+            hint_text: "Password"
+            password: True
+            multiline: False
+            size_hint: .75,.08
+            pos_hint: {"center_x": .5, "center_y": .48}
+            padding: [15,15]
+
+        Button:
+            text: "LOGIN"
+            bold: True
+            background_normal: ""
+            background_color: 0.2,0.6,0.2,1
+            color: 1,1,1,1
+
+            size_hint: .45,.08
+            pos_hint: {"center_x": .5, "center_y": .35}
+
+            on_release:
+                root.login()
+
+        Label:
+            id: info
+            text: ""
+            color: 1,0,0,1
+            pos_hint: {"center_x": .5, "center_y": .25}
+
+
+<DashboardScreen>:
+    name: "dashboard"
+
+    FloatLayout:
+
+        canvas.before:
+            Color:
+                rgba: 0.92,0.97,0.92,1
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "🌱 DASHBOARD PERTANIAN"
+            font_size: 28
+            bold: True
+            color: 0.1,0.4,0.1,1
+            size_hint: 1,.1
+            pos_hint: {"top":1}
+
+        GridLayout:
+            cols: 1
+            spacing: 18
+            padding: 40
+            size_hint: .9,.75
+            pos_hint: {"center_x":.5,"center_y":.45}
+
+            Button:
+                text: "👨‍🌾 PROFIL PETANI"
+                font_size: 18
+                bold: True
+                background_normal: ""
+                background_color: 0.3,0.7,0.3,1
+
+                on_release:
+                    app.root.current = "profil"
+
+            Button:
+                text: "🌾 MANAJEMEN LAHAN"
+                font_size: 18
+                bold: True
+                background_normal: ""
+                background_color: 0.4,0.8,0.4,1
+
+                on_release:
+                    app.root.current = "lahan"
+
+            Button:
+                text: "📒 CATATAN KEGIATAN"
+                font_size: 18
+                bold: True
+                background_normal: ""
+                background_color: 0.3,0.7,0.3,1
+
+                on_release:
+                    app.root.current = "kegiatan"
+
+            Button:
+                text: "💬 KONSULTASI AHLI"
+                font_size: 18
+                bold: True
+                background_normal: ""
+                background_color: 0.4,0.8,0.4,1
+
+                on_release:
+                    app.root.current = "konsultasi"
+
+            Button:
+                text: "🚪 LOGOUT"
+                font_size: 18
+                bold: True
+                background_normal: ""
+                background_color: 0.8,0.2,0.2,1
+
+                on_release:
+                    app.root.current = "login"
+
+
+<ProfilScreen>:
+    name: "profil"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 25
+        spacing: 15
+
+        canvas.before:
+            Color:
+                rgba: 0.93,1,0.93,1
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "👨‍🌾 PROFIL PETANI"
+            font_size: 30
+            bold: True
+            color: 0.1,0.5,0.1,1
+            size_hint_y: None
+            height: 60
+
+        TextInput:
+            id: nama
+            hint_text: "Nama Petani"
+            multiline: False
+            padding: [15,15]
+
+        TextInput:
+            id: alamat
+            hint_text: "Alamat"
+            multiline: False
+            padding: [15,15]
+
+        Button:
+            text: "💾 SIMPAN"
+            bold: True
+            background_normal: ""
+            background_color: 0.2,0.7,0.2,1
+
+            on_release:
+                root.simpan_profil()
+
+        Label:
+            id: status
+            text: ""
+            color: 0,0.5,0,1
+
+        Button:
+            text: "⬅ KEMBALI"
+            background_normal: ""
+            background_color: 0.3,0.5,0.3,1
+
+            on_release:
+                app.root.current = "dashboard"
+
+
+<LahanScreen>:
+    name: "lahan"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        canvas.before:
+            Color:
+                rgba: 0.92,1,0.92,1
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "🌾 MANAJEMEN LAHAN"
+            font_size: 28
+            bold: True
+            color: 0.1,0.5,0.1,1
+            size_hint_y: None
+            height: 60
+
+        TextInput:
+            id: lahan
+            hint_text: "Masukkan Nama Lahan"
+            multiline: False
+            size_hint_y: None
+            height: 50
+            padding: [15,15]
+
+        TextInput:
+            id: id_lahan
+            hint_text: "Masukkan ID"
+            multiline: False
+            size_hint_y: None
+            height: 50
+            padding: [15,15]
+
+        TextInput:
+            id: cari
+            hint_text: "Cari data..."
+            multiline: False
+            size_hint_y: None
+            height: 50
+            padding: [15,15]
+
+        GridLayout:
+            cols: 2
+            spacing: 10
+            size_hint_y: None
+            height: 110
+
+            Button:
+                text: "🔍 CARI"
+                background_normal: ""
+                background_color: 0.3,0.7,0.3,1
+
+                on_release:
+                    root.cari_lahan()
+
+            Button:
+                text: "🔄 REFRESH"
+                background_normal: ""
+                background_color: 0.4,0.8,0.4,1
+
+                on_release:
+                    root.tampil_lahan()
+
+            Button:
+                text: "💾 SIMPAN"
+                background_normal: ""
+                background_color: 0.2,0.7,0.2,1
+
+                on_release:
+                    root.simpan_lahan()
+
+            Button:
+                text: "✏ EDIT"
+                background_normal: ""
+                background_color: 0.9,0.6,0.2,1
+
+                on_release:
+                    root.edit_lahan()
+
+        Button:
+            text: "🗑 HAPUS"
+            size_hint_y: None
+            height: 50
+            background_normal: ""
+            background_color: 0.8,0.2,0.2,1
+
+            on_release:
+                root.hapus_lahan()
+
+        Label:
+            id: info
+            text: ""
+            color: 0,0.5,0,1
+            size_hint_y: None
+            height: 30
+
+        ScrollView:
+
+            Label:
+                id: hasil
+                text: "DAFTAR LAHAN"
+                color: 0,0,0,1
+
+                size_hint_y: None
+                height: self.texture_size[1] + 30
+
+                text_size: self.width - 20, None
+
+                halign: "left"
+                valign: "top"
+
+        Button:
+            text: "⬅ KEMBALI"
+            size_hint_y: None
+            height: 50
+            background_normal: ""
+            background_color: 0.3,0.5,0.3,1
+
+            on_release:
+                app.root.current = "dashboard"
+
+<KegiatanScreen>:
+    name: "kegiatan"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        canvas.before:
+            Color:
+                rgba: 0.95,1,0.95,1
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "📒 CATATAN KEGIATAN"
+            font_size: 28
+            bold: True
+            color: 0.1,0.5,0.1,1
+            size_hint_y: None
+            height: 60
+
+        TextInput:
+            id: kegiatan
+            hint_text: "Tambah catatan kegiatan..."
+            multiline: False
+            size_hint_y: None
+            height: 50
+            padding: [15,15]
+
+        Button:
+            text: "💾 SIMPAN CATATAN"
+            size_hint_y: None
+            height: 50
+
+            background_normal: ""
+            background_color: 0.2,0.7,0.2,1
+
+            on_release:
+                root.simpan_kegiatan()
+
+        Label:
+            text: "📋 RIWAYAT KEGIATAN"
+            font_size: 18
+            bold: True
+            color: 0.2,0.5,0.2,1
+            size_hint_y: None
+            height: 40
+
+        ScrollView:
+
+            canvas.before:
+                Color:
+                    rgba: 1,1,1,1
+
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+
+            Label:
+                id: riwayat
+                text: "Belum ada kegiatan"
+                color: 0,0,0,1
+
+                size_hint_y: None
+                height: self.texture_size[1] + 30
+
+                text_size: self.width - 20, None
+
+                halign: "left"
+                valign: "top"
+
+                padding: [10,10]
+
+        Button:
+            text: "⬅ KEMBALI"
+            size_hint_y: None
+            height: 50
+
+            background_normal: ""
+            background_color: 0.3,0.5,0.3,1
+
+            on_release:
+                app.root.current = "dashboard"
+
+<KonsultasiScreen>:
+    name: "konsultasi"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        canvas.before:
+            Color:
+                rgba: 0.93,1,0.93,1
+
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "💬 KONSULTASI AHLI"
+            font_size: 28
+            bold: True
+            color: 0.1,0.5,0.1,1
+            size_hint_y: None
+            height: 60
+
+        Label:
+            text: "Ajukan pertanyaan seputar pertanian"
+            font_size: 16
+            color: 0.2,0.5,0.2,1
+            size_hint_y: None
+            height: 30
+
+        TextInput:
+            id: pertanyaan
+            hint_text: "Contoh: Kenapa daun padi menguning?"
+            multiline: False
+            size_hint_y: None
+            height: 50
+            padding: [15,15]
+
+        Button:
+            text: "📨 KIRIM PERTANYAAN"
+            size_hint_y: None
+            height: 50
+
+            background_normal: ""
+            background_color: 0.2,0.7,0.2,1
+
+            on_release:
+                root.kirim_pertanyaan()
+
+        Label:
+            text: "📋 DAFTAR KONSULTASI"
+            font_size: 18
+            bold: True
+            color: 0.2,0.5,0.2,1
+            size_hint_y: None
+            height: 40
+
+        ScrollView:
+
+            canvas.before:
+                Color:
+                    rgba: 1,1,1,1
+
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+
+            Label:
+                id: daftar
+                text: "Belum ada pertanyaan"
+                color: 0,0,0,1
+
+                size_hint_y: None
+                height: self.texture_size[1] + 30
+
+                text_size: self.width - 20, None
+
+                halign: "left"
+                valign: "top"
+
+                padding: [10,10]
+
+        Button:
+            text: "⬅ KEMBALI"
+            size_hint_y: None
+            height: 50
+
+            background_normal: ""
+            background_color: 0.3,0.5,0.3,1
+
+            on_release:
+                app.root.current = "dashboard"
